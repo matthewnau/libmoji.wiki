@@ -81,9 +81,27 @@ console.log(libmoji.randValue(libmoji.getTraits("male")[0]));
 /* console would print a random value taken from the first male trait value pool */
 ```
 
-### `randTraits(gender)`
-Takes a `gender` string as input and returns a `traits` object. Every trait has a random value assigned.  Options are `"male"` or `"female"`. This `traits` object consists of key/value pairs and does not just list traits.
+### `randTraits(traits)`
+Takes a `traits` object as input and returns a `traits` object. Every trait has a random value assigned. The returned `traits` object consists of key/value pairs and does not just list traits (like the input).
 ```JavaScript
-console.log(libmoji.randTraits("male"));
+console.log(libmoji.randTraits(libmoji.getTraits("male")));
 /* console would print a male traits object with random values */
+```
+
+### `mapTraits(traits)`
+Takes a `traits` object (key/value form) as input and returns a `string`. This function is only used by `buildUrl` to convert a traits object to string form for the URL.
+```JavaScript
+console.log(libmoji.mapTraits(libmoji.randTraits(libmoji.getTraits("male"))));
+/* console would print a string of traits to be used in a url */
+```
+
+### `buildUrl(pose, scale, gender, style, rotation, traits, outfit)`
+This function requires a pose (`string`), scale (`integer`), gender (`integer`), style (`integer`), rotation (`integer`), traits (key/value `traits` object), and an outfit (`string`).
+```JavaScript
+let gender = libmoji.genders[libmoji.randInt(2)];
+let traits = libmoji.randTraits(libmoji.getTraits(gender[0]));
+let outfit = libmoji.randOutfit(libmoji.getOutfits(libmoji.randBrand(libmoji.getBrands(gender[0]))));
+
+console.log(libmoji.buildUrl("fashion",3,gender[1],5,0,traits,outfit));
+/* console would print a Bitmoji image url */
 ```
