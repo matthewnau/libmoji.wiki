@@ -24,3 +24,24 @@ Takes a `gender` string as input and returns an object with a list of all possib
 console.log(libmoji.getTraits("male"));
 /* returns an array of trait objects */
 ```
+
+### `getBrands(gender)`
+Takes a `gender` string as input and returns an object with a list of all possible brands for a specific gender. Options are `"male"` or `"female"`
+```JavaScript
+console.log(libmoji.getBrands("male"));
+/* returns an array of brand objects */
+```
+
+### `getOutfits(brand)`
+Takes a `brand` object as input and returns an object with a list of all possible outfits for a specific brand.
+```JavaScript
+console.log(libmoji.getOutfits(libmoji.getBrands("male")[0]));
+/* returns an array of outfit objects from the first male brand */
+```
+
+### `getValues(trait)`
+Takes a `trait` object as input and returns an object with a list of all possible values for a specific trait.
+```JavaScript
+console.log(libmoji.getValues(libmoji.getTraits("male")[0]));
+/* returns an array of values for the first male trait */
+```
