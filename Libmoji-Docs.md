@@ -105,9 +105,10 @@ console.log(libmoji.mapTraits(libmoji.randTraits(libmoji.getTraits("male"))));
 This function requires a pose (`string`), scale (`integer`), gender (`integer`), style (`integer`), rotation (`integer`), traits (key/value `traits` object), and an outfit (`string`). Returns a URL `string`.
 ```JavaScript
 let gender = libmoji.genders[libmoji.randInt(2)];
-let traits = libmoji.randTraits(libmoji.getTraits(gender[0]));
+let style = libmoji.styles[libmoji.randInt(3)];
+let traits = libmoji.randTraits(libmoji.getTraits(gender[0],style[0]));
 let outfit = libmoji.randOutfit(libmoji.getOutfits(libmoji.randBrand(libmoji.getBrands(gender[0]))));
 
-console.log(libmoji.buildUrl("fashion",3,gender[1],5,0,traits,outfit));
-/* console would print a Bitmoji image url */
+console.log(libmoji.buildUrl("fashion",3,gender[1],style[1],0,traits,outfit));
+/* console would print a random image url */
 ```
