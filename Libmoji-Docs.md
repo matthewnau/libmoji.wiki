@@ -12,21 +12,27 @@ A string array that contains all possible poses that can be passed to the `build
 const poses = ["fashion","head","body"];
 ```
 
+### `styles`
+An array that contains the string and index value associated with each style.
+```JavaScript
+const styles = [["bitstrips",1],['bitmoji',4],["cm",5]];
+```
+
 ### `baseUrl`
 A string which contains the beginning of every Bitmoji image's URL.
 ```JavaScript
 const baseUrl = "https://preview.bitmoji.com/avatar-builder-v3/preview/";
 ```
 
-### `getTraits(gender)`
-Takes a `gender` string as input and returns a `traits` object with a list of all possible traits for a specific gender. Options are `"male"` or `"female"`
+### `getTraits(gender, style)`
+Takes `gender` and `style` strings as input and returns a `traits` object with a list of all possible traits for a specific gender and style.
 ```JavaScript
 console.log(libmoji.getTraits("male"));
 /* returns an array of trait objects */
 ```
 
 ### `getBrands(gender)`
-Takes a `gender` string as input and returns a `brands` object with a list of all possible brands for a specific gender. Options are `"male"` or `"female"`
+Takes a `gender` string as input and returns a `brands` object with a list of all possible brands for a specific gender.
 ```JavaScript
 console.log(libmoji.getBrands("male"));
 /* returns an array of brand objects */
