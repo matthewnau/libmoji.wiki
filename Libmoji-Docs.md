@@ -96,7 +96,7 @@ console.log(libmoji.mapTraits(libmoji.randTraits(libmoji.getTraits("male"))));
 ```
 
 ### `buildUrl(pose, scale, gender, style, rotation, traits, outfit)`
-This function requires a pose (`string`), scale (`integer`), gender (`integer`), style (`integer`), rotation (`integer`), traits (key/value `traits` object), and an outfit (`string`).
+This function requires a pose (`string`), scale (`integer`), gender (`integer`), style (`integer`), rotation (`integer`), traits (key/value `traits` object), and an outfit (`string`). Returns a URL `string`.
 ```JavaScript
 let gender = libmoji.genders[libmoji.randInt(2)];
 let traits = libmoji.randTraits(libmoji.getTraits(gender[0]));
