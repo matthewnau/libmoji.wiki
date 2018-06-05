@@ -16,6 +16,7 @@ const poses = ["fashion","head","body"];
 An array that contains the string and index value associated with each style.
 ```JavaScript
 const styles = [["bitstrips",1],['bitmoji',4],["cm",5]];
+/* bitstrips, Bitmoji classic, Bitmoji deluxe */
 ```
 
 ### `baseUrl`
