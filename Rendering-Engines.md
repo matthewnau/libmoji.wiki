@@ -40,7 +40,7 @@ This engine provides a ton of flexibility when creating an image URL. It has a b
 pd2={"cranium":"cranium_bm35","forehead":"forehead_bm1"}
 ```
 
-This directly overrides the `cranium` and `forehead` traits of your Bitmoji. These traits are from the legacy system and do not work in the preview engine. The render engine can load `Bitmoji Deluxe` avatars, but does not have access to the new traits because they have a numbering system, and not an attribute label. To find all legacy data, I have provided a [legacy.json]() file with all traits and values that i was able to record before the editor was deprecated. Although new traits do not work with the render engine, all outfits from the templates file do appear to work.
+This directly overrides the `cranium` and `forehead` traits of your Bitmoji. These traits are from the legacy system and do not work in the preview engine. The render engine can load `Bitmoji Deluxe` avatars, but does not have access to the new traits because they have a numbering system, and not an attribute label. To find all legacy data, I have provided a [legacy.json](https://github.com/matthewnau/libmoji/blob/master/json/legacy.json) file with all traits and values that i was able to record before the editor was deprecated. Although new traits do not work with the render engine, all outfits from the templates file do appear to work.
 
 Bitmoji colors are modified in the same way pd2 is. With the paramter `colours={"ff9866":9476876}`. Every new color/key combo is separated by a comma like pd2 as well. What makes this difficult is the color labels correspond to a random trait color. Some experimentation will need to be done in order to find what `ff9866` is changing the color of an etc.
 
