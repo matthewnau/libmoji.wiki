@@ -12,6 +12,6 @@ The way Bitmoji's comic strip rendering server works, you need to provide it wit
 console.log(libmoji.getAvatarId("https://render.bitstrips.com/v2/cpanel/8968038-316830037_35-s5-v1.png?transparent=1&palette=1"));
 /* returns 316830037_35-s5 */
 ```
-5. Ta-da! You now have your ID. Use it to generate all the comics that your heart desires!
+5. Ta-da! You now have your ID. Use it to generate all the comics that your heart desires! It's also worth noting, if you look more closely at the `bitmoji_avatar_id`, it cotains the string `s5`. This portion determines which style of avatar you want to use. (1, 4, or 5) you can manually change this to modify what the comic will look like. The `uuid` does NOT allow this feature because it is a hashed version of the normal id. So when manipulating a comic, its best to use the standard ID.
 
 6. If for some reason you wanted to find your `bitmoji_avatar_uuid`, you will be able to find it saved in a cookie on the Bitmoji website. Your `bitmoji_avatar_id` is also saved here, this method is just a little more complex in my opinion. ![Bitmoji cookies](https://imgur.com/UliOr0y.png)
