@@ -19,10 +19,22 @@ const styles = [["bitstrips",1],['bitmoji',4],["cm",5]];
 /* bitstrips, Bitmoji classic, Bitmoji deluxe */
 ```
 
-### `baseUrl`
-A string which contains the beginning of every Bitmoji image's URL.
+### `basePreviewUrl`
+A string which contains the beginning of every preview engine image's URL.
 ```JavaScript
-const baseUrl = "https://preview.bitmoji.com/avatar-builder-v3/preview/";
+const basePreviewUrl = "https://preview.bitmoji.com/avatar-builder-v3/preview/";
+```
+
+### `baseCpanelUrl`
+A string which contains the beginning of every cpanel engine image's URL.
+```JavaScript
+const baseCpanelUrl = "https://render.bitstrips.com/v2/cpanel/";
+```
+
+### `baseRenderUrl`
+A string which contains the beginning of every render engine image's URL.
+```JavaScript
+const baseRenderUrl = "https://render.bitstrips.com/render/";
 ```
 
 ### `getTraits(gender, style)`
@@ -58,6 +70,27 @@ Takes a `trait` object as input and returns its name as a `string`.
 ```JavaScript
 console.log(libmoji.getKey(libmoji.getTraits("male")[0]));
 /* console would print "beard" since it is the first male trait */
+```
+
+### `getAvatarUuid(url)`
+Takes an image `url` string as input and returns the avatar uuid associated with it as a `string`.
+```JavaScript
+console.log(libmoji.AvatarUuid(https://render.bitstrips.com/v2/cpanel/f3b1c198-8c3a-4386-a2de-5902bf7309df-be541d0a-5344-47a3-94ac-5e3912651ea5-v1.png?transparent=1&palette=1));
+/* console would print 'be541d0a-5344-47a3-94ac-5e3912651ea5' */
+```
+
+### `getAvatarId(url)`
+Takes an image `url` string as input and returns the avatar id associated with it as a `string`.
+```JavaScript
+console.log(libmoji.AvatarId(https://render.bitstrips.com/v2/cpanel/8968038-316830037_35-s5-v1.png?transparent=1&palette=1));
+/* console would print '316830037_35-s5' */
+```
+
+### `getComicId(template)`
+Takes a `template` object as input and returns the comic id associated with it as a `string`.
+```JavaScript
+console.log(libmoji.getComicId(libmoji.randTemplate(libmoji.templates)));
+/* console would print a comic id */
 ```
 
 ### `randInt(max)`
@@ -102,7 +135,14 @@ console.log(libmoji.mapTraits(libmoji.randTraits(libmoji.getTraits("male"))));
 /* console would print a string of traits to be used in a url */
 ```
 
-### `buildUrl(pose, scale, gender, style, rotation, traits, outfit)`
+### `randTemplate(templates)`
+Takes a `templates` object as input and returns a `template` object.
+```JavaScript
+console.log(libmoji.randTemplate(libmoji.templates));
+/* console would print a template object */
+```
+
+### `buildPreviewUrl(pose, scale, gender, style, rotation, traits, outfit)`
 This function requires a pose (`string`), scale (`integer`), gender (`integer`), style (`integer`), rotation (`integer`), traits (key/value `traits` object), and an outfit (`string`). Returns a URL `string`.
 ```JavaScript
 let gender = libmoji.genders[libmoji.randInt(2)];
@@ -110,6 +150,6 @@ let style = libmoji.styles[libmoji.randInt(3)];
 let traits = libmoji.randTraits(libmoji.getTraits(gender[0],style[0]));
 let outfit = libmoji.randOutfit(libmoji.getOutfits(libmoji.randBrand(libmoji.getBrands(gender[0]))));
 
-console.log(libmoji.buildUrl("fashion",3,gender[1],style[1],0,traits,outfit));
+console.log(libmoji.buildPreviewUrl("fashion",3,gender[1],style[1],0,traits,outfit));
 /* console would print a random image url */
 ```
