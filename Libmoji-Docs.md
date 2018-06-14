@@ -75,14 +75,14 @@ console.log(libmoji.getKey(libmoji.getTraits("male")[0]));
 ### `getAvatarUuid(url)`
 Takes an image `url` string as input and returns the avatar uuid associated with it as a `string`.
 ```JavaScript
-console.log(libmoji.AvatarUuid(https://render.bitstrips.com/v2/cpanel/f3b1c198-8c3a-4386-a2de-5902bf7309df-be541d0a-5344-47a3-94ac-5e3912651ea5-v1.png?transparent=1&palette=1));
+console.log(libmoji.getAvatarUuid(https://render.bitstrips.com/v2/cpanel/f3b1c198-8c3a-4386-a2de-5902bf7309df-be541d0a-5344-47a3-94ac-5e3912651ea5-v1.png?transparent=1&palette=1));
 /* console would print 'be541d0a-5344-47a3-94ac-5e3912651ea5' */
 ```
 
 ### `getAvatarId(url)`
 Takes an image `url` string as input and returns the avatar id associated with it as a `string`.
 ```JavaScript
-console.log(libmoji.AvatarId(https://render.bitstrips.com/v2/cpanel/8968038-316830037_35-s5-v1.png?transparent=1&palette=1));
+console.log(libmoji.getAvatarId(https://render.bitstrips.com/v2/cpanel/8968038-316830037_35-s5-v1.png?transparent=1&palette=1));
 /* console would print '316830037_35-s5' */
 ```
 
@@ -152,4 +152,25 @@ let outfit = libmoji.randOutfit(libmoji.getOutfits(libmoji.randBrand(libmoji.get
 
 console.log(libmoji.buildPreviewUrl("fashion",3,gender[1],style[1],0,traits,outfit));
 /* console would print a random image url */
+```
+
+### `buildCpanelUrl(comicId, avatarId, transparent, scale)`
+This function requires a comic id (`string`), avatar id or uuid (`string`), transparent (`integer`), and a scale (`integer`). Returns a URL `string`.
+```JavaScript
+let comicId = libmoji.getComicId(libmoji.randTemplate(libmoji.templates));
+let avatarId = libmoji.getAvatarId(https://render.bitstrips.com/v2/cpanel/8968038-316830037_35-s5-v1.png?transparent=1&palette=1);
+
+console.log(libmoji.buildCpanelUrl(comicId,avatarId,1,2));
+/* console would print a random image url with your Bitmoji */
+```
+
+### `buildRenderUrl(comicId, avatarId, transparent, scale)`
+This function requires a comic id (`string`), avatar id or uuid (`string`), transparent (`integer`), scale (`integer`), and an outfit (`string`). Returns a URL `string`.
+```JavaScript
+let comicId = libmoji.getComicId(libmoji.randTemplate(libmoji.templates));
+let avatarId = libmoji.getAvatarId(https://render.bitstrips.com/v2/cpanel/8968038-316830037_35-s5-v1.png?transparent=1&palette=1);
+let outfit = libmoji.randOutfit(libmoji.getOutfits(libmoji.randBrand(libmoji.getBrands("male"))));
+
+console.log(libmoji.buildRenderUrl(comicId,avatarId,1,2,outfit));
+/* console would print a random image url with your Bitmoji */
 ```
